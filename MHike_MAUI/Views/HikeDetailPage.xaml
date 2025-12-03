@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MHike.Views.HikeDetailPage">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="8">
+            <Label x:Name="NameLabel"
+                   FontSize="24"
+                   FontAttributes="Bold" />
+
+            <Label x:Name="LocationLabel" />
+            <Label x:Name="LengthLabel" />
+            <Label x:Name="DifficultyLabel" />
+
+            <Label Text="Description:"
+                   FontAttributes="Bold"
+                   Margin="0,12,0,0" />
+            <Label x:Name="DescriptionLabel" />
+
+            <HorizontalStackLayout Spacing="8" Margin="0,16,0,0">
+                <Button Text="Edit"
+                        BackgroundColor="#4CAF50"
+                        Clicked="OnEditClicked" />
+                <Button Text="Delete"
+                        BackgroundColor="#E53935"
+                        Clicked="OnDeleteClicked" />
+            </HorizontalStackLayout>
+
+            <HorizontalStackLayout Spacing="8" Margin="0,8,0,0">
+                <Button Text="Add observation"
+                        BackgroundColor="#2E7D32"
+                        Clicked="OnAddObservationClicked" />
+                <Button Text="View observations"
+                        BackgroundColor="#2E7D32"
+                        Clicked="OnViewObservationsClicked" />
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

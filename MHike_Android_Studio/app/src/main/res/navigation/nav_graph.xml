@@ -1,0 +1,29 @@
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/loginFragment">
+
+    <fragment android:id="@+id/loginFragment" android:name="com.example.mhikeapp.ui.auth.LoginFragment" android:label="Login">
+        <action android:id="@+id/action_login_to_register" app:destination="@id/registerFragment" />
+        <action android:id="@+id/action_login_to_home" app:destination="@id/homeFragment" />
+    </fragment>
+
+    <fragment android:id="@+id/registerFragment" android:name="com.example.mhikeapp.ui.auth.RegisterFragment" android:label="Register">
+        <action android:id="@+id/action_register_to_home" app:destination="@id/homeFragment" />
+    </fragment>
+
+    <fragment android:id="@+id/homeFragment" android:name="com.example.mhikeapp.ui.home.HomeFragment" android:label="Home">
+        <action android:id="@+id/action_home_to_form" app:destination="@id/hikeFormFragment" />
+        <action android:id="@+id/action_home_to_detail" app:destination="@id/hikeDetailFragment" />
+    </fragment>
+
+    <fragment android:id="@+id/hikeFormFragment" android:name="com.example.mhikeapp.ui.form.HikeFormFragment" android:label="HikeForm"/>
+    <fragment android:id="@+id/hikeDetailFragment" android:name="com.example.mhikeapp.ui.detail.HikeDetailFragment" android:label="Detail">
+        <action android:id="@+id/action_detail_to_obs_form" app:destination="@id/observationFormFragment" />
+    </fragment>
+
+    <fragment android:id="@+id/observationFormFragment" android:name="com.example.mhikeapp.ui.obs.ObservationFormFragment" android:label="Observation"/>
+    <fragment android:id="@+id/searchFragment" android:name="com.example.mhikeapp.ui.search.SearchFragment" android:label="Search"/>
+    <fragment android:id="@+id/settingsFragment" android:name="com.example.mhikeapp.ui.settings.SettingsFragment" android:label="Settings"/>
+    <fragment android:id="@+id/profileFragment" android:name="com.example.mhikeapp.ui.profile.ProfileFragment" android:label="Profile"/>
+</navigation>

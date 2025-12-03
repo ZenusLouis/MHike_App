@@ -1,0 +1,17 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="@dimen/screen_padding">
+    <com.google.android.material.textfield.TextInputLayout style="@style/Widget.TextInput.Outlined" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Name">
+        <com.google.android.material.textfield.TextInputEditText android:id="@+id/etSName" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    </com.google.android.material.textfield.TextInputLayout>
+    <com.google.android.material.textfield.TextInputLayout style="@style/Widget.TextInput.Outlined" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Location" android:layout_marginTop="8dp">
+        <com.google.android.material.textfield.TextInputEditText android:id="@+id/etSLocation" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    </com.google.android.material.textfield.TextInputLayout>
+    <com.google.android.material.textfield.TextInputLayout style="@style/Widget.TextInput.Outlined" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Min length (km)" android:layout_marginTop="8dp">
+        <com.google.android.material.textfield.TextInputEditText android:id="@+id/etSMin" android:inputType="numberDecimal" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    </com.google.android.material.textfield.TextInputLayout>
+    <com.google.android.material.textfield.TextInputLayout style="@style/Widget.TextInput.Outlined" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Date (YYYY-MM-DD)" android:layout_marginTop="8dp">
+        <com.google.android.material.textfield.TextInputEditText android:id="@+id/etSDate" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    </com.google.android.material.textfield.TextInputLayout>
+    <com.google.android.material.button.MaterialButton android:id="@+id/btnDoSearch" android:text="Search" android:layout_marginTop="12dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvResults" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+</LinearLayout>

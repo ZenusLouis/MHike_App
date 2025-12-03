@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MHike.Views.EditHikePage"
+             Title="Hike">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+            <Label Text="Name" />
+            <Entry x:Name="NameEntry" />
+
+            <Label Text="Location" />
+            <Entry x:Name="LocationEntry" />
+
+            <Label Text="Length (km)" />
+            <Entry x:Name="LengthEntry"
+                   Keyboard="Numeric" />
+
+            <Label Text="Difficulty" />
+            <Picker x:Name="DifficultyPicker">
+                <Picker.Items>
+                    <x:String>Easy</x:String>
+                    <x:String>Medium</x:String>
+                    <x:String>Hard</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <Label Text="Description" />
+            <Editor x:Name="DescriptionEditor"
+                    AutoSize="TextChanges"
+                    HeightRequest="100" />
+
+            <Button Text="Save"
+                    BackgroundColor="#2E7D32"
+                    Clicked="OnSaveClicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
