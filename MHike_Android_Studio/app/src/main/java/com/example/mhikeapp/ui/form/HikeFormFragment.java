@@ -5,21 +5,24 @@ import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ArrayAdapter;
+import android.widget.AutoCompleteTextView;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.Toast;
-import android.widget.AutoCompleteTextView;
-import android.widget.ArrayAdapter;
-import com.google.android.material.textfield.TextInputEditText;
-import com.google.android.material.textfield.TextInputLayout;
-import com.google.android.material.datepicker.MaterialDatePicker;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.navigation.Navigation;
+
 import com.example.mhikeapp.R;
 import com.example.mhikeapp.data.entities.HikeEntity;
 import com.example.mhikeapp.repo.HikeRepository;
+import com.google.android.material.datepicker.MaterialDatePicker;
+import com.google.android.material.textfield.TextInputEditText;
+import com.google.android.material.textfield.TextInputLayout;
+
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Locale;
@@ -27,10 +30,14 @@ import java.util.TimeZone;
 import java.util.concurrent.Executors;
 
 public class HikeFormFragment extends Fragment {
-    @Nullable @Override public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+    @Nullable
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         return inflater.inflate(R.layout.fragment_hike_form, container, false);
     }
-    @Override public void onViewCreated(@NonNull View v, @Nullable Bundle b) {
+
+    @Override
+    public void onViewCreated(@NonNull View v, @Nullable Bundle b) {
         TextInputEditText etName = v.findViewById(R.id.etName);
         TextInputEditText etLocation = v.findViewById(R.id.etLocation);
         TextInputEditText etDate = v.findViewById(R.id.etDate);
@@ -79,7 +86,8 @@ public class HikeFormFragment extends Fragment {
                         etLength.setText(String.valueOf(cur.lengthKm));
                         etDifficulty.setText(cur.difficulty, false);
                         etDesc.setText(cur.description);
-                        if (cur.altitudeGainM != null) etAlt.setText(String.valueOf(cur.altitudeGainM));
+                        if (cur.altitudeGainM != null)
+                            etAlt.setText(String.valueOf(cur.altitudeGainM));
                         if (cur.groupSize != null) etGroup.setText(String.valueOf(cur.groupSize));
                     });
                 }
@@ -99,14 +107,25 @@ public class HikeFormFragment extends Fragment {
             h.location = String.valueOf(etLocation.getText()).trim();
             h.date = String.valueOf(etDate.getText()).trim();
             h.parking = cbParking.isChecked();
-            try { h.lengthKm = Double.parseDouble(String.valueOf(etLength.getText())); } catch (Exception ex) { h.lengthKm = 0; }
+            try {
+                h.lengthKm = Double.parseDouble(String.valueOf(etLength.getText()));
+            } catch (Exception ex) {
+                h.lengthKm = 0;
+            }
             h.difficulty = String.valueOf(etDifficulty.getText()).trim();
             h.description = String.valueOf(etDesc.getText()).trim();
-            try { h.altitudeGainM = Integer.parseInt(String.valueOf(etAlt.getText())); } catch (Exception ignore) {}
-            try { h.groupSize = Integer.parseInt(String.valueOf(etGroup.getText())); } catch (Exception ignore) {}
+            try {
+                h.altitudeGainM = Integer.parseInt(String.valueOf(etAlt.getText()));
+            } catch (Exception ignore) {
+            }
+            try {
+                h.groupSize = Integer.parseInt(String.valueOf(etGroup.getText()));
+            } catch (Exception ignore) {
+            }
 
             Executors.newSingleThreadExecutor().execute(() -> {
-                if (h.id == 0) repo.insert(h); else repo.update(h);
+                if (h.id == 0) repo.insert(h);
+                else repo.update(h);
                 requireActivity().runOnUiThread(() -> {
                     Toast.makeText(getContext(), "Saved", Toast.LENGTH_SHORT).show();
                     Navigation.findNavController(view).popBackStack();
